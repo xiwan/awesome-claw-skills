@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>横版像素 POC · t3ssel8r 风格</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10141c; overflow: hidden; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+  #c:active { cursor: grabbing; }
+  #ui { position: fixed; left: 12px; top: 12px; color: #e9e4d6; font: 12px/1.5 "PingFang SC", "Hiragino Sans GB", monospace; background: rgba(16, 18, 26, 0.66); padding: 8px 10px; border-radius: 6px; max-width: 330px; user-select: none; font-size: 11px; }
+  #ui.hide { display: none; }
+  #ui .t { font-weight: 600; font-size: 13px; margin-bottom: 4px; color: #ffd98a; }
+  #ui .keys { color: #b9b4a8; margin: 6px 0; }
+  #opts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  #ui .o { cursor: pointer; padding: 0; white-space: nowrap; }
+  #ui .o.wide { grid-column: 1 / 3; }
+  #ui .o b { display: inline-block; width: 14px; color: #ffd98a; }
+  #ui .o.off { color: #7d7a74; text-decoration: line-through; }
+  #err { position: fixed; inset: 0; color: #f88; font: 14px monospace; padding: 20px; white-space: pre-wrap; display: none; background: #000c; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <div class="t">横版像素 POC · t3ssel8r 风格</div>
+  <div id="hud"></div>
+  <div class="keys">A/D 或 ←/→ 走（Shift 跑）· 空格 / W 跳 · 滚轮 缩放 · T 时间流逝 · [ ] 调时间 · Z 复位缩放 · H 隐藏面板</div>
+  <div id="opts"></div>
+</div>
+<div id="err"></div>
+<script>
+  window.addEventListener('error', (e) => { const el = document.getElementById('err'); el.style.display = 'block'; el.textContent += (e.message || e) + '\n'; });
+</script>
+<script src="js/core.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/meshes.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/render.js"></script>
+<script src="js/player.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
