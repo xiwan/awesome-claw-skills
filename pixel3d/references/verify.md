@@ -3,7 +3,8 @@
 ## 命令（在项目目录里）
 
 ```bash
-# 截图（无头 Chrome，DPR 2，对应 Retina 屏）；--steps 先按固定步长推进几帧，--eval 可以多次
+# 截图（无头 Chrome，DPR 2，和 Retina 屏一致）；--steps 先按固定步长推进几帧，--eval 可以多次
+# 需要 playwright-core：项目里 npm i -D playwright-core，或 PW_CORE=<装了它的目录>；Chrome 路径可用 CHROME_PATH 覆盖
 node tools/shot.mjs shots/a.png "t=9.5&px=56" 1440 900 2 --steps 60 --eval "document.getElementById('ui').classList.add('hide')"
 # 放大看局部像素（需要 Pillow：pip install pillow）
 python tools/crop.py shots/a.png shots/c.png 1600 700 600 400 1.5

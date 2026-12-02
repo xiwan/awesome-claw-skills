@@ -3,10 +3,14 @@
 import { createRequire } from 'module';
 import path from 'path';
 import { fileURLToPath } from 'url';
-// playwright-core 从项目目录解析（npm i -D playwright-core），也可用 PW_CORE 指向装了它的目录
-const PW = process.env.PW_CORE ? path.resolve(process.env.PW_CORE) + '/' : process.cwd() + '/';
-const require = createRequire(PW);
-const { chromium } = require('playwright-core');
+// playwright-core 的查找顺序：环境变量 PW_CORE（任何装了 playwright-core 的目录）→ 项目目录 → 当前目录
+function loadPlaywright() {
+  const dirs = [process.env.PW_CORE, path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), process.cwd()].filter(Boolean);
+  for (const d of dirs) { try { return createRequire(path.resolve(d) + '/')('playwright-core'); } catch (e) { /* 试下一个 */ } }
+  console.error('找不到 playwright-core：在项目里 npm i -D playwright-core，或设置 PW_CORE=<装了它的目录>');
+  process.exit(1);
+}
+const { chromium } = loadPlaywright();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = { eval: [], steps: 20 };
@@ -18,7 +22,7 @@ for (let i = 0; i < args.length; i++) {
 }
 const [out, q = '', w = '1440', h = '900', dpr = '2'] = pos;
 const browser = await chromium.launch({
-  executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,
+  executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,
   args: ['--allow-file-access-from-files', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'],
 });
 const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +dpr });

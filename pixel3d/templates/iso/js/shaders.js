@@ -199,6 +199,11 @@ void main() {
     oNrm = packN(N, 5., 3.);
     return;
   }
+  if (m == M_SLASH) {  // 剑光：亮白偏青，按类别 5 不参与描边
+    oCol = vec4(.93, 1., 1., 1.);
+    oNrm = packN(N, 5., 3.);
+    return;
+  }
   float band;
   vec3 col = shade(m, P, N, off, band);
   oCol = vec4(col, 1.);
@@ -245,6 +250,7 @@ void main() {
   if (kind < 1.5) z += zs * rows * uS * .577 * 2. / (uFar - uNear);
   else z -= .3 * 2. / (uFar - uNear);
   gl_Position = vec4(cp / uVPpx * 2. - 1., z, 1.);
+  if (i1.z > .5) gl_Position = vec4(2., 2., 2., 1.);  // 被割掉的草
   float fr = 0.;
   float g = sin(dot(P.xz, uWindDir) * .33 - uTime * 1.7) + .55 * sin(dot(P.xz, vec2(.31, -.27)) - uTime * .9 + i1.x * 6.28);
   if (kind < 1.5) {

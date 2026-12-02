@@ -9,6 +9,7 @@
   W.build();
   P3.Render.init(canvas, W);
   P3.Player.init(W.spawn);
+  P3.Adv.init(W);
   P3.FX.initFireflies(W);
   const bootMs = performance.now() - t0;
 
@@ -36,7 +37,7 @@
 
   // ---- 输入 ----
   const keys = new Set();
-  const input = { x: 0, y: 0, run: false };
+  const input = { x: 0, y: 0, run: false, guard: false };
   let drag = null;
   const OPTS = [
     ['1', 'cam', '子像素相机'], ['2', 'outline', '深度/法线描边'], ['3', 'quant', '色阶光照'], ['4', 'shadows', '阴影'],
@@ -55,7 +56,12 @@
   }
   addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
+    if (e.repeat && ['j', 'k', ' ', 'f'].includes(k)) return;
     keys.add(k);
+    // 动作：J 攻击（连按三段斩，按住蓄力回旋斩）、K / 空格 翻滚、L 举盾、F 高举宝物
+    if (k === 'j') P3.Player.press('attack');
+    if (k === 'k' || k === ' ') P3.Player.press('roll');
+    if (k === 'f' && !P3.Adv.interact()) P3.Player.press('itemget');
     const o = OPTS.find((x) => x[0] === k);
     if (o) toggle(o[1]);
     if (k === 'q') st.yawT = Math.round(st.yawT / (45 * deg)) * 45 * deg - 45 * deg;
@@ -69,7 +75,7 @@
     if (k === 'z') st.zoomT = 1;
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   });
-  addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+  addEventListener('keyup', (e) => { const k = e.key.toLowerCase(); keys.delete(k); if (k === 'j') P3.Player.release('attack'); });
   addEventListener('blur', () => keys.clear());
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, yaw: st.yaw }; canvas.setPointerCapture(e.pointerId); });
@@ -108,7 +114,9 @@
     input.x = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
     input.y = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
     input.run = keys.has('shift');
+    input.guard = keys.has('l');
     if (st.auto) { input.x = st.auto[0]; input.y = st.auto[1]; }
+    if (st.autoGuard !== undefined) input.guard = st.autoGuard;
     if (!drag) st.yaw = yawS.update(dt, st.yawT);
     P3.Player.update(dt, input, st.yaw);
     st.focus = camS.update(dt, focusOf());
@@ -135,9 +143,14 @@
       if (ft > 0.25) st.flashT = undefined;
     } else st.flash = 0;
     st.lights = P3.FX.lights(W.lights, st.time, st.pal);
-    st.charParts = P3.Player.parts(st.time);
+    st.charParts = P3.Player.parts(st.time).concat(P3.Adv.parts(st.time));
     st.player = P3.Player.pos;
     st.glows = P3.FX.glows(st.time, st.pal);
+    // 主角的闪光（蓄力剑尖、高举宝物）白天也要画，接在萤火虫后面
+    P3.Adv.update(dt, st.time);
+    const sp = (P3.Player.sparkles || []).concat(P3.Adv.sparkles(st.time));
+    if (sp.length) { const g = new Float32Array((st.glows ? st.glows.length : 0) + sp.length * 8); if (st.glows) g.set(st.glows); sp.forEach((s, i) => g.set(s, (st.glows ? st.glows.length : 0) + i * 8)); st.glows = g; }
+    P3.Player.events.length = 0;
     const fp = P3.FX.updateFire(dt);
     if (fp) P3.Render.setFire(fp);
   }

@@ -93,6 +93,7 @@ P3.Render = (() => {
     F.glow = G.fbo([T.B], T.gDep);
   }
 
+  R.spriteBuffer = () => spritesBuf;
   R.setFire = (pixels) => {
     gl.bindTexture(gl.TEXTURE_2D, T.fire);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 16, 24, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
@@ -178,7 +179,9 @@ P3.Render = (() => {
     }
     const ctx = { st, cam, sunVP, lp, lc, nl };
     const world = [{ mesh: meshes.terrain, cls: 0 }, { mesh: meshes.props, cls: 3 }];
-    const charParts = st.charParts.map((c) => ({ mesh: c.mesh, model: c.model, cls: 4 }));
+    const charParts = st.charParts.map((c) => ({ mesh: c.mesh, model: c.model, cls: c.cls !== undefined ? c.cls : 4, ns: c.ns, nox: c.nox }));
+    const charSolid = charParts.filter((c) => !c.ns); // 剑光、碎屑不投影
+    const charX = charSolid.filter((c) => !c.nox);    // 只有主角画遮挡剪影
 
     gl.disable(gl.CULL_FACE);
     gl.disable(gl.BLEND);
@@ -194,7 +197,7 @@ P3.Render = (() => {
       P.meshS.use();
       commonU(P.meshS, ctx);
       P.meshS.set('uVP', sunVP);
-      drawMeshes(P.meshS, ctx, [...world, { mesh: meshes.caster, cls: 2 }, ...charParts]);
+      drawMeshes(P.meshS, ctx, [...world, { mesh: meshes.caster, cls: 2 }, ...charSolid]);
     }
 
     const vpU = (p) => p.setAll({ uVP: cam.VP, uVPpx: [cam.W, cam.H], uS: cam.s, uNear: R.near, uFar: R.far, uPlayer: st.player, uWindDir: [0.8, 0.6] });
@@ -223,7 +226,7 @@ P3.Render = (() => {
     if (st.opt.xray) {
       P.meshX.use(); commonU(P.meshX, ctx); vpU(P.meshX);
       gl.depthFunc(gl.GREATER); gl.depthMask(false);
-      drawMeshes(P.meshX, ctx, charParts, { zbias: (-0.35 * 2) / (R.far - R.near) });
+      drawMeshes(P.meshX, ctx, charX, { zbias: (-0.35 * 2) / (R.far - R.near) });
       gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
       P.meshG.use();
     }

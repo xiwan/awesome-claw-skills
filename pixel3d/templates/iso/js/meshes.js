@@ -4,6 +4,8 @@ P3.MAT = {
   GRASS: 0, DIRT: 1, SAND: 2, PAVING: 3, CLIFF: 4, BARK: 5, LEAF: 6, RUIN: 7, TUNIC: 8, SKIN: 9,
   STRAW: 10, SCARF: 11, LANTERN: 12, SEABED: 13, MOSS: 14, WOOD: 15, F_PINK: 16, F_WHITE: 17, F_YELLOW: 18,
   ROCK: 19, EMISSIVE: 20, HAIR: 21, FLOWERC: 22, LEAF2: 23, FIRE: 24,
+  // 主角阿岚与冒险道具
+  CAPE: 25, METAL: 26, LEATHER: 27, CLOTH: 28, BRASS: 29, GEM: 30, SLASH: 31,
 };
 P3.RAMPS = [
   ['#2c4b3e', '#3d6a45', '#64963f', '#8fbd4c', '#bedb68'], // GRASS
@@ -14,10 +16,10 @@ P3.RAMPS = [
   ['#2e2427', '#4a3530', '#6b4b37', '#8c6644', '#aa8356'], // BARK
   ['#1f3d38', '#2c5a40', '#4b8642', '#79b54b', '#b0d662'], // LEAF
   ['#43434e', '#5f5d66', '#8a857e', '#aea89b', '#cec8b7'], // RUIN
-  ['#4a1f2a', '#7a2f33', '#b2463a', '#d6684a', '#ee996a'], // TUNIC
+  ['#1c1e3d', '#2a3263', '#3d4f8f', '#5b72b3', '#8aa2d6'], // TUNIC 靛蓝短褂
   ['#6b4239', '#9c6650', '#d19a78', '#eec09b', '#ffe0c4'], // SKIN
-  ['#6b5032', '#9b7a45', '#cda95f', '#e6cb81', '#f7e5ad'], // STRAW
-  ['#1d394c', '#275e72', '#378d97', '#5bbbb3', '#98dfce'], // SCARF
+  ['#4f2a22', '#7d3f2c', '#ad5d3a', '#cf8152', '#e8a978'], // STRAW → 陶罐
+  ['#4a1420', '#7c1f2b', '#b3313a', '#d95a4f', '#f28c6f'], // SCARF → 红发绳 / 盾面纹
   ['#47434a', '#635d62', '#908779', '#b3a993', '#d2c8b0'], // LANTERN
   ['#1b2b39', '#24404d', '#345661', '#4c7272', '#678d86'], // SEABED
   ['#2b4732', '#3c6738', '#5c8c3c', '#84ae48', '#a9cd62'], // MOSS
@@ -27,10 +29,17 @@ P3.RAMPS = [
   ['#7a5a1c', '#b38a25', '#e9c346', '#f6dd73', '#fff1a8'], // F_YELLOW
   ['#383947', '#535466', '#7a7884', '#a09da4', '#c6c2c0'], // ROCK
   ['#ffffff', '#ffffff', '#ffffff', '#ffffff', '#ffffff'], // EMISSIVE（着色器里单独处理）
-  ['#17141c', '#241f29', '#3a3039', '#54454e', '#6f5d63'], // HAIR
+  ['#3a1a14', '#5e2a1c', '#8a4426', '#b0633a', '#d08a56'], // HAIR 栗红头发
   ['#8a5a10', '#c48a18', '#f0c040', '#ffe070', '#fff4b0'], // FLOWERC 花芯
   ['#253e2c', '#36603b', '#5c8f3d', '#8cb94a', '#c2dc63'], // LEAF2 另一棵树的叶色
   ['#ffffff', '#ffffff', '#ffffff', '#ffffff', '#ffffff'], // FIRE
+  ['#14363a', '#1d5552', '#2a7a6c', '#43a088', '#74c7a6'], // CAPE 青绿斗篷
+  ['#3b4150', '#5d6577', '#8f98a8', '#c3cad4', '#f2f5f8'], // METAL 剑身 / 铁箍
+  ['#2e1d18', '#4a2e22', '#6b432c', '#8c5d3b', '#ad7a4f'], // LEATHER 靴 / 护腕 / 剑鞘
+  ['#6b6150', '#968a72', '#c9bc9c', '#e3d8bb', '#f6efdc'], // CLOTH 米白腰带 / 绑腿
+  ['#5a3a12', '#8a5d1c', '#c18d2c', '#e3b64a', '#fbe08a'], // BRASS 护手 / 宝箱包角
+  ['#1f2e66', '#2f52a8', '#4b8de0', '#7cc4f4', '#d2f3ff'], // GEM 晶石
+  ['#ffffff', '#ffffff', '#ffffff', '#ffffff', '#ffffff'], // SLASH 剑光（着色器里单独处理）
 ];
 
 P3.Build = class {
