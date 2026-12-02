@@ -10,12 +10,12 @@ description: 用真 3D 场景实时渲染出 t3ssel8r 风格的像素画（WebGL
 | 模式 | 画面 | 示例场景 | 选它的情况 |
 |---|---|---|---|
 | **side**（默认） | 平视的 2D 横版，底层 3D | 200 单位长的关卡：草地、山顶遗迹、湖上木桥、森林、沙滩；远山、丘陵、林线、前景四个视差层；Kingdom 式镜像倒影；平台跳跃 | 用户说“2D / 平面 / 横版 / 侧视” |
-| **iso** | 30° 俯视等距，可以转 45° | 小岛：台地、小路、池塘、神社遗迹；平面反射水面 | 用户要俯视、等距、微缩场景，或能转视角 |
+| **iso** | 30° 俯视等距，可以转 45° | 小岛：台地、小路、池塘、神社遗迹；平面反射水面；主角阿岚（斩、蓄力、翻滚、举盾、开箱）和冒险道具 | 用户要俯视、等距、微缩场景，或能转视角 |
 
 ## 快速开始
 
 ```bash
-<skill 目录>/scripts/new_project.sh side <目标目录> "标题"   # 或 iso
+~/.claude/skills/pixel3d/scripts/new_project.sh side <目标目录> "标题"   # 或 iso
 cd <目标目录> && node tools/shot.mjs shots/a.png "t=9.5" 1440 900 2 --steps 40   # 先确认能出图
 ```
 
@@ -43,7 +43,7 @@ cd <目标目录> && node tools/shot.mjs shots/a.png "t=9.5" 1440 900 2 --steps 
    - 用 DPR 2 的无头 Chrome 截白天、黄金时刻、夜里和雨天的图，再用 `crop.py` 放大局部看像素。
    - 跑 `tools/stability.js`：吸附开着时 changedPct 应接近 0，关掉吸附时应明显变大。
    - side 模式要跑一遍自动行走，确认能走完全程。
-   - 用 `tools/ff_bench.mjs` 跑 Firefox 帧时间（换成用户实际用的浏览器测）。
+   - 用 `tools/ff_bench.mjs` 跑 Firefox 帧时间。用户在 M4 Mac 的 Firefox 上玩。
    - 把所有开关和调试视图都过一遍，控制台不能有 GL 报错。
 5. **交付**：写 README（操作、URL 参数、技巧对照表、实测数字），附上截图。
 
@@ -79,11 +79,12 @@ cd <目标目录> && node tools/shot.mjs shots/a.png "t=9.5" 1440 900 2 --steps 
 | `js/world.js` | 示例场景。接口约定见 `references/customize.md` |
 | `js/shaders.js` | 全部 GLSL。side 用 `waterSideFS` 和 `compFS`，iso 用 `waterFS`、`rainFS` 和 `upFS` |
 | `js/render.js` | 每帧的 pass 顺序、相机吸附、阴影矩阵；side 还有视差层 |
-| `js/player.js` | 方块小人：side 是平台跳跃，iso 是八方向行走 |
+| `js/player.js` | side：方块小人平台跳跃。iso：主角阿岚的骨架和关键帧动作（连斩、蓄力回旋、翻滚、举盾、高举宝物，12 fps 跳帧），`press` / `release` 接收按键 |
+| `js/adventure.js` | 只有 iso：宝箱、陶罐、割草、碎屑、晶石、HUD；`P3.Adv.parts` 和 `P3.Adv.sparkles` 并入每帧的角色和发光列表 |
 | `js/fx.js` | 火焰（按层分帧率）、灯光抖动、萤火虫 |
 | `js/sky.js` | 四套时段色板，按太阳高度插值；side 额外有天空渐变、云色、太阳和月亮位置 |
 | `js/main.js` | 主循环、输入、面板；调试入口 `P3.debug.step(n)` 和 `P3.debug.st` |
-| `tools/` | `shot.mjs` 截图、`ff_bench.mjs` 测帧时间、`stability.js` 测稳定性、`crop.py` 裁剪放大 |
+| `tools/` | `shot.mjs` 截图（需要 `playwright-core`，可用 `PW_CORE` 指定位置）、`ff_bench.mjs` 测帧时间、`stability.js` 测稳定性、`crop.py` 裁剪放大；iso 另有 `hero_sheet.mjs` 和 `hero_sheet.py` 生成主角设定图 |
 
 ## 参考文档
 
